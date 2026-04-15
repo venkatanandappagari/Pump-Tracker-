@@ -73,8 +73,8 @@ type Intent =
       <div class="chat-header-left">
         <div class="bot-avatar">
           <svg viewBox="0 0 24 24" fill="none" width="18">
-            <circle cx="12" cy="12" r="10" stroke="#38bdf8" stroke-width="1.5"/>
-            <path d="M12 6v6l4 2" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="10" stroke="#247E81" stroke-width="1.5"/>
+            <path d="M12 6v6l4 2" stroke="#247E81" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
@@ -83,7 +83,7 @@ type Intent =
         </div>
       </div>
       <button class="chat-close" (click)="toggleOpen()">
-        <svg viewBox="0 0 24 24" fill="none" width="16"><line x1="18" y1="6" x2="6" y2="18" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" width="16"><line x1="18" y1="6" x2="6" y2="18" stroke="#64748b" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="#64748b" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
 
@@ -93,7 +93,7 @@ type Intent =
         <div class="msg-row" [class.msg-user]="msg.from === 'user'" [class.msg-bot]="msg.from === 'bot'">
           @if (msg.from === 'bot') {
             <div class="msg-avatar-sm">
-              <svg viewBox="0 0 24 24" fill="none" width="13"><circle cx="12" cy="12" r="10" stroke="#38bdf8" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" width="13"><circle cx="12" cy="12" r="10" stroke="#247E81" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="#247E81" stroke-width="1.5" stroke-linecap="round"/></svg>
             </div>
           }
           <div class="msg-bubble">
@@ -109,7 +109,7 @@ type Intent =
       @if (typing()) {
         <div class="msg-row msg-bot">
           <div class="msg-avatar-sm">
-            <svg viewBox="0 0 24 24" fill="none" width="13"><circle cx="12" cy="12" r="10" stroke="#38bdf8" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" width="13"><circle cx="12" cy="12" r="10" stroke="#247E81" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="#247E81" stroke-width="1.5" stroke-linecap="round"/></svg>
           </div>
           <div class="msg-bubble typing-bubble">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -153,30 +153,30 @@ type Intent =
 
     .chat-fab {
       width: 56px; height: 56px; border-radius: 50%; border: none;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      background: #D46119;
       color: #fff; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 4px 20px rgba(14,165,233,.45);
+      cursor: pointer; box-shadow: 0 4px 20px rgba(212,97,25,.35);
       transition: transform .2s, box-shadow .2s;
       position: relative;
     }
-    .chat-fab:hover { transform: scale(1.08); box-shadow: 0 6px 26px rgba(14,165,233,.6); }
-    .fab-open { background: linear-gradient(135deg,#ef4444,#dc2626); }
+    .chat-fab:hover { transform: scale(1.08); box-shadow: 0 6px 26px rgba(212,97,25,.5); }
+    .fab-open { background: #B30D0D; }
     .fab-badge {
       position: absolute; top: -4px; right: -4px;
       min-width: 18px; height: 18px; padding: 0 4px;
-      background: #ef4444; color: #fff; border-radius: 99px;
+      background: #B30D0D; color: #fff; border-radius: 99px;
       font-size: .65rem; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
-      border: 2px solid #0f172a;
+      border: 2px solid #F0DEBB;
     }
 
     /* ── Panel ──────────────────────────────────────── */
     .chat-panel {
       position: fixed; bottom: 96px; right: 28px;
       width: 370px; max-height: 560px;
-      background: #1e293b; border: 1px solid #334155;
+      background: #FFFFFF; border: 1px solid rgba(0,0,0,.10);
       border-radius: 20px; display: flex; flex-direction: column;
-      box-shadow: 0 16px 48px rgba(0,0,0,.5);
+      box-shadow: 0 16px 48px rgba(0,0,0,.12);
       overflow: hidden;
       animation: slideUp .22s ease-out;
     }
@@ -189,30 +189,33 @@ type Intent =
     .chat-header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 14px 16px;
-      background: linear-gradient(135deg,#0f1e35,#1a2744);
-      border-bottom: 1px solid #334155;
+      background: #247E81;
+      border-bottom: 1px solid rgba(0,0,0,.08);
     }
     .chat-header-left { display: flex; align-items: center; gap: 10px; }
     .bot-avatar {
       width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(14,165,233,.15); border: 1px solid rgba(14,165,233,.4);
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
       display: flex; align-items: center; justify-content: center;
     }
-    .chat-title { display: block; font-size: .9rem; font-weight: 800; color: #f1f5f9; }
-    .chat-online { display: block; font-size: .68rem; color: #34d399; }
+    .bot-avatar svg circle, .bot-avatar svg path { stroke: #fff; }
+    .chat-title { display: block; font-size: .9rem; font-weight: 800; color: #fff; }
+    .chat-online { display: block; font-size: .68rem; color: rgba(255,255,255,.75); }
     .chat-close {
       background: none; border: none; cursor: pointer; padding: 4px;
       border-radius: 6px; display: flex; align-items: center;
       transition: background .15s;
     }
-    .chat-close:hover { background: #334155; }
+    .chat-close:hover { background: rgba(255,255,255,.15); }
+    .chat-close svg line { stroke: rgba(255,255,255,.7); }
 
     /* ── Messages ───────────────────────────────────── */
     .chat-messages {
       flex: 1; overflow-y: auto; padding: 14px 12px;
       display: flex; flex-direction: column; gap: 10px;
       min-height: 0; max-height: 340px;
-      scrollbar-width: thin; scrollbar-color: #334155 transparent;
+      background: #FAFAF7;
+      scrollbar-width: thin; scrollbar-color: #d4d4d4 transparent;
     }
     .msg-row {
       display: flex; gap: 7px; align-items: flex-end;
@@ -220,7 +223,7 @@ type Intent =
     .msg-user { flex-direction: row-reverse; }
     .msg-avatar-sm {
       width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
-      background: rgba(14,165,233,.12); border: 1px solid rgba(14,165,233,.3);
+      background: rgba(36,126,129,.08); border: 1px solid rgba(36,126,129,.2);
       display: flex; align-items: center; justify-content: center; margin-bottom: 2px;
     }
     .msg-bubble {
@@ -228,11 +231,12 @@ type Intent =
       font-size: .82rem; line-height: 1.5; position: relative;
     }
     .msg-bot  .msg-bubble {
-      background: #0f172a; color: #cbd5e1; border-radius: 4px 14px 14px 14px;
-      border: 1px solid #1e3a5f;
+      background: #FFFFFF; color: #334155; border-radius: 4px 14px 14px 14px;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 1px 4px rgba(0,0,0,.04);
     }
     .msg-user .msg-bubble {
-      background: linear-gradient(135deg,#0ea5e9,#6366f1);
+      background: #D46119;
       color: #fff; border-radius: 14px 4px 14px 14px;
     }
     .msg-time {
@@ -244,7 +248,7 @@ type Intent =
       display: flex; align-items: center; gap: 4px; padding: 10px 14px;
     }
     .dot {
-      width: 7px; height: 7px; background: #38bdf8; border-radius: 50%;
+      width: 7px; height: 7px; background: #247E81; border-radius: 50%;
       animation: bounce .9s infinite;
     }
     .dot:nth-child(2) { animation-delay: .15s; }
@@ -254,40 +258,43 @@ type Intent =
     /* ── Quick chips ────────────────────────────────── */
     .quick-chips {
       display: flex; gap: 6px; flex-wrap: wrap;
-      padding: 8px 12px; border-top: 1px solid #1e293b;
+      padding: 8px 12px; border-top: 1px solid rgba(0,0,0,.06);
+      background: #FFFFFF;
     }
     .chip {
-      padding: 4px 10px; border-radius: 99px; border: 1px solid #334155;
-      background: #0f172a; color: #94a3b8; font-size: .7rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(0,0,0,.10);
+      background: #F8F4EE; color: #64748b; font-size: .7rem; font-weight: 600;
       cursor: pointer; transition: all .15s; white-space: nowrap;
     }
-    .chip:hover { background: #1e3a5f; color: #38bdf8; border-color: #38bdf8; }
+    .chip:hover { background: rgba(36,126,129,.08); color: #247E81; border-color: #247E81; }
 
     /* ── Input ──────────────────────────────────────── */
     .chat-input-row {
       display: flex; gap: 8px; padding: 10px 12px;
-      border-top: 1px solid #334155; background: #1e293b;
+      border-top: 1px solid rgba(0,0,0,.06); background: #FFFFFF;
     }
     .chat-input {
-      flex: 1; background: #0f172a; border: 1px solid #334155;
-      border-radius: 10px; color: #f1f5f9; font-size: .82rem;
+      flex: 1; background: #F8F4EE; border: 1px solid rgba(0,0,0,.10);
+      border-radius: 10px; color: #1e293b; font-size: .82rem;
       padding: 8px 12px; outline: none; transition: border .15s;
     }
-    .chat-input:focus { border-color: #38bdf8; }
+    .chat-input::placeholder { color: #94a3b8; }
+    .chat-input:focus { border-color: #D46119; }
     .send-btn {
       width: 36px; height: 36px; border-radius: 10px; border: none;
-      background: linear-gradient(135deg,#0ea5e9,#6366f1);
+      background: #D46119;
       color: #fff; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0; transition: opacity .15s;
+      cursor: pointer; flex-shrink: 0; transition: opacity .15s, background .15s;
     }
+    .send-btn:hover { background: #c0570f; }
     .send-btn:disabled { opacity: .4; cursor: not-allowed; }
 
     /* rich HTML in bot messages */
-    .msg-bubble :global(strong) { color: #38bdf8; }
-    .msg-bubble :global(.tag-ok)    { color:#34d399; font-weight:700; }
-    .msg-bubble :global(.tag-warn)  { color:#fbbf24; font-weight:700; }
-    .msg-bubble :global(.tag-err)   { color:#f87171; font-weight:700; }
-    .msg-bubble :global(.tag-val)   { color:#a78bfa; font-weight:800; font-family:monospace; }
+    .msg-bubble :global(strong) { color: #247E81; }
+    .msg-bubble :global(.tag-ok)    { color:#1A9E5E; font-weight:700; }
+    .msg-bubble :global(.tag-warn)  { color:#D46119; font-weight:700; }
+    .msg-bubble :global(.tag-err)   { color:#B30D0D; font-weight:700; }
+    .msg-bubble :global(.tag-val)   { color:#6B4F9B; font-weight:800; font-family:monospace; }
     .msg-bubble :global(ul)         { margin:4px 0 0 16px; padding:0; }
     .msg-bubble :global(li)         { margin:2px 0; }
   `]

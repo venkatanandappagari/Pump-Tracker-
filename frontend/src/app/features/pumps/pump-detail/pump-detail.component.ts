@@ -21,12 +21,12 @@ interface Metric {
 }
 
 const METRICS: Metric[] = [
-  { key: 'pressure',    label: 'Pressure',    unit: 'bar',  color: '#38bdf8', gradId: 'gP'  },
-  { key: 'flowRate',    label: 'Flow Rate',   unit: 'm³/h', color: '#34d399', gradId: 'gF'  },
-  { key: 'temperature', label: 'Temperature', unit: '°C',   color: '#fbbf24', gradId: 'gT'  },
-  { key: 'vibration',   label: 'Vibration',   unit: 'g',    color: '#f87171', gradId: 'gV'  },
-  { key: 'power',       label: 'Power',       unit: 'kW',   color: '#a78bfa', gradId: 'gPw' },
-  { key: 'voltage',     label: 'Voltage',     unit: 'V',    color: '#22d3ee', gradId: 'gVo' },
+  { key: 'pressure',    label: 'Pressure',    unit: 'bar',  color: '#1C7AB0', gradId: 'gP'  },
+  { key: 'flowRate',    label: 'Flow Rate',   unit: 'm³/h', color: '#1A9E5E', gradId: 'gF'  },
+  { key: 'temperature', label: 'Temperature', unit: '°C',   color: '#D46119', gradId: 'gT'  },
+  { key: 'vibration',   label: 'Vibration',   unit: 'g',    color: '#B30D0D', gradId: 'gV'  },
+  { key: 'power',       label: 'Power',       unit: 'kW',   color: '#8B5CF6', gradId: 'gPw' },
+  { key: 'voltage',     label: 'Voltage',     unit: 'V',    color: '#247E81', gradId: 'gVo' },
 ];
 
 interface SeriesPoint { x: number; y: number; rawVal: number; }
@@ -111,14 +111,14 @@ function buildGridX(labels: { x: number; label: string }[]): number[] {
                          (click)="toggleSeries(m.key)" role="button" tabindex="0"
                          (keydown.enter)="toggleSeries(m.key)">
                       <span class="sensor-label">{{ m.label }}</span>
-                      <span class="sensor-value" [style.color]="hiddenKeys().has(m.key) ? '#475569' : m.color">
+                      <span class="sensor-value" [style.color]="hiddenKeys().has(m.key) ? '#bbb' : m.color">
                         {{ getVal(t, m.key) | number:'1.1-2' }}
                       </span>
                       <span class="sensor-unit">{{ m.unit }}</span>
                       @if (history().length >= 1) {
                         <svg class="mini-spark" viewBox="0 0 80 24" preserveAspectRatio="none">
                           <polyline [attr.points]="miniSparkPoints(m.key)()" fill="none"
-                                    [attr.stroke]="hiddenKeys().has(m.key) ? '#334155' : m.color"
+                                    [attr.stroke]="hiddenKeys().has(m.key) ? '#ddd' : m.color"
                                     stroke-width="1.5" stroke-linejoin="round"/>
                         </svg>
                       }
@@ -137,7 +137,7 @@ function buildGridX(labels: { x: number; label: string }[]): number[] {
                 </div>
               } @else {
                 <div class="no-data-box">
-                  <svg viewBox="0 0 24 24" fill="none" width="36"><circle cx="12" cy="12" r="10" stroke="#334155" stroke-width="1.5"/><path d="M12 8v4M12 16h.01" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" width="36"><circle cx="12" cy="12" r="10" stroke="#ccc" stroke-width="1.5"/><path d="M12 8v4M12 16h.01" stroke="#aaa" stroke-width="1.5" stroke-linecap="round"/></svg>
                   <p>No telemetry yet — ingest data via the Telemetry Simulator.</p>
                 </div>
               }
@@ -183,14 +183,14 @@ function buildGridX(labels: { x: number; label: string }[]): number[] {
                     @for (pct of [0, 0.25, 0.5, 0.75, 1]; track pct) {
                       <line [attr.x1]="PAD.left" [attr.x2]="PAD.left + IW"
                             [attr.y1]="PAD.top + pct * IH" [attr.y2]="PAD.top + pct * IH"
-                            stroke="#1e293b" stroke-width="1"/>
+                            stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
                     }
 
                     <!-- Vertical grid -->
                     @for (xl of xLabels(); track xl.x) {
                       <line [attr.x1]="xl.x" [attr.x2]="xl.x"
                             [attr.y1]="PAD.top" [attr.y2]="PAD.top + IH"
-                            stroke="#1e293b" stroke-width="1"/>
+                            stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
                     }
 
                     <!-- One path per metric -->
@@ -211,7 +211,7 @@ function buildGridX(labels: { x: number; label: string }[]): number[] {
                     <!-- X-axis time labels -->
                     @for (xl of xLabels(); track xl.x) {
                       <text [attr.x]="xl.x" [attr.y]="H - 8"
-                            text-anchor="middle" font-size="10" fill="#475569">{{ xl.label }}</text>
+                            text-anchor="middle" font-size="10" fill="#888">{{ xl.label }}</text>
                     }
 
                     <!-- Hover vertical cursor + dots + tooltip -->
@@ -219,19 +219,19 @@ function buildGridX(labels: { x: number; label: string }[]): number[] {
                       @if (hoverX(); as hx) {
                         <line [attr.x1]="hx" [attr.x2]="hx"
                               [attr.y1]="PAD.top" [attr.y2]="PAD.top + IH"
-                              stroke="#475569" stroke-width="1" stroke-dasharray="4 3"/>
+                              stroke="#aaa" stroke-width="1" stroke-dasharray="4 3"/>
                         @for (s of allSeries(); track s.metric.key) {
                           @if (!hiddenKeys().has(s.metric.key) && s.points[hoverIdx()]) {
                             <circle [attr.cx]="s.points[hoverIdx()].x"
                                     [attr.cy]="s.points[hoverIdx()].y"
-                                    r="4" [attr.fill]="s.metric.color" stroke="#0f172a" stroke-width="2"/>
+                                    r="4" [attr.fill]="s.metric.color" stroke="#fff" stroke-width="2"/>
                           }
                         }
                         <g [attr.transform]="'translate(' + tooltipX(hx) + ',' + PAD.top + ')'">
                           <rect [attr.width]="tooltipW"
                                 [attr.height]="16 + visibleSeries().length * 18"
-                                rx="7" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-                          <text x="8" y="13" font-size="10" fill="#64748b">
+                                rx="7" fill="#fff" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+                          <text x="8" y="13" font-size="10" fill="#888">
                             {{ hoverTime() | date:'HH:mm:ss' }}
                           </text>
                           @for (s of visibleSeries(); track s.metric.key; let i = $index) {
@@ -241,7 +241,7 @@ function buildGridX(labels: { x: number; label: string }[]): number[] {
                               {{ s.points[hoverIdx()]?.rawVal | number:'1.2-2' }} {{ s.metric.unit }}
                             </text>
                             <text [attr.x]="tooltipW - 6" [attr.y]="28 + i*18" font-size="10"
-                                  text-anchor="end" fill="#64748b">{{ s.metric.label }}</text>
+                                  text-anchor="end" fill="#888">{{ s.metric.label }}</text>
                           }
                         </g>
                       }
@@ -308,90 +308,90 @@ function buildGridX(labels: { x: number; label: string }[]): number[] {
   `,
   styles: [`
     .pump-detail { max-width: 1400px; }
-    .back-link { color: #64748b; text-decoration: none; font-size: 0.875rem; display: inline-block; margin-bottom: 16px; }
-    .back-link:hover { color: #0ea5e9; }
+    .back-link { color: #888; text-decoration: none; font-size: 0.875rem; display: inline-block; margin-bottom: 16px; font-weight: 600; }
+    .back-link:hover { color: #D46119; }
     .detail-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
-    h1 { font-size: 1.5rem; font-weight: 800; color: #f1f5f9; margin: 0; }
-    .code-badge { font-family: monospace; background: #0f172a; padding: 4px 10px; border-radius: 6px; color: #64748b; font-size: 0.85rem; }
-    .reading-badge { font-size: 0.7rem; background: rgba(14,165,233,0.15); color: #38bdf8; padding: 3px 10px; border-radius: 99px; margin-left: auto; }
-    .status-chip { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
-    .status-online      { background: rgba(16,185,129,0.2); color: #34d399; }
-    .status-offline     { background: rgba(100,116,139,0.2); color: #94a3b8; }
-    .status-fault       { background: rgba(239,68,68,0.2);  color: #f87171; }
-    .status-maintenance { background: rgba(245,158,11,0.2); color: #fbbf24; }
-    .status-standby     { background: rgba(99,102,241,0.2); color: #a5b4fc; }
-    .detail-grid { display: grid; grid-template-columns: 1fr 272px; gap: 20px; align-items: start; }
+    h1 { font-size: 1.5rem; font-weight: 800; color: #1F1F1F; margin: 0; }
+    .code-badge { font-family: monospace; background: rgba(240,222,187,0.5); padding: 4px 12px; border-radius: 8px; color: #555; font-size: 0.85rem; font-weight: 600; }
+    .reading-badge { font-size: 0.68rem; background: rgba(36,126,129,0.1); color: #247E81; padding: 4px 12px; border-radius: 99px; margin-left: auto; font-weight: 700; }
+    .status-chip { padding: 4px 14px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .status-online      { background: rgba(26,158,94,0.1);  color: #1A9E5E; }
+    .status-offline     { background: rgba(136,136,136,0.1); color: #888; }
+    .status-fault       { background: rgba(179,13,13,0.08); color: #B30D0D; }
+    .status-maintenance { background: rgba(28,122,176,0.1); color: #1C7AB0; }
+    .status-standby     { background: rgba(155,110,26,0.1); color: #9B6E1A; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start; }
     @media (max-width: 960px) { .detail-grid { grid-template-columns: 1fr; } }
     .left-col { display: flex; flex-direction: column; gap: 20px; }
 
-    .live-panel { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 20px; }
+    .live-panel { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 18px; padding: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
     .live-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    h2 { font-size: 0.95rem; font-weight: 700; color: #e2e8f0; margin: 0; }
-    .live-badge { display: flex; align-items: center; gap: 6px; background: rgba(16,185,129,0.15); color: #34d399; padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; }
-    .live-dot { width: 6px; height: 6px; background: #34d399; border-radius: 50%; animation: blink 1.5s infinite; }
+    h2 { font-size: 0.95rem; font-weight: 700; color: #1F1F1F; margin: 0; }
+    .live-badge { display: flex; align-items: center; gap: 6px; background: rgba(26,158,94,0.1); color: #1A9E5E; padding: 4px 12px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .live-dot { width: 6px; height: 6px; background: #1A9E5E; border-radius: 50%; animation: blink 1.5s infinite; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
     .sensor-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 1100px) { .sensor-grid { grid-template-columns: repeat(3,1fr); } }
     @media (max-width: 600px)  { .sensor-grid { grid-template-columns: repeat(2,1fr); } }
-    .sensor-card { background: #0f172a; border-radius: 12px; padding: 12px 10px 8px; text-align: center; border: 1px solid #1e293b; border-top: 2px solid transparent; cursor: pointer; transition: background 0.15s, opacity 0.2s; display: flex; flex-direction: column; gap: 2px; }
-    .sensor-card:hover { background: #162033; }
-    .sensor-card.hidden-series { opacity: 0.38; }
-    .sensor-label { font-size: 0.62rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
+    .sensor-card { background: rgba(240,222,187,0.3); border-radius: 14px; padding: 12px 10px 8px; text-align: center; border: 1px solid rgba(0,0,0,0.05); border-top: 3px solid transparent; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; gap: 2px; }
+    .sensor-card:hover { background: rgba(240,222,187,0.5); transform: translateY(-1px); }
+    .sensor-card.hidden-series { opacity: 0.35; }
+    .sensor-label { font-size: 0.62rem; color: #888; text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
     .sensor-value { font-size: 1.25rem; font-weight: 800; font-family: monospace; line-height: 1.1; }
-    .sensor-unit  { font-size: 0.62rem; color: #475569; }
+    .sensor-unit  { font-size: 0.62rem; color: #888; }
     .mini-spark   { width: 100%; height: 24px; margin-top: 4px; overflow: visible; }
 
     .status-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .zone-banner { flex: 1; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.2); }
-    .zone-banner.out { background: rgba(239,68,68,0.1); color: #f87171; border-color: rgba(239,68,68,0.3); animation: alertPulse 2s infinite; }
+    .zone-banner { flex: 1; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; background: rgba(26,158,94,0.08); color: #1A9E5E; border: 1px solid rgba(26,158,94,0.15); }
+    .zone-banner.out { background: rgba(179,13,13,0.06); color: #B30D0D; border-color: rgba(179,13,13,0.2); animation: alertPulse 2s infinite; }
     @keyframes alertPulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
     .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill { font-size: 0.7rem; background: #0f172a; color: #64748b; padding: 3px 10px; border-radius: 99px; font-family: monospace; white-space: nowrap; }
-    .no-data-box { text-align: center; padding: 28px; color: #475569; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .pill { font-size: 0.7rem; background: rgba(240,222,187,0.5); color: #555; padding: 3px 10px; border-radius: 99px; font-family: monospace; white-space: nowrap; }
+    .no-data-box { text-align: center; padding: 28px; color: #888; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .no-data-box p { margin: 0; font-size: 0.875rem; }
 
-    .graph-panel { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 20px; }
+    .graph-panel { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 18px; padding: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
     .graph-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-    .hint-text { font-size: 0.72rem; color: #475569; flex: 1; }
-    .seed-btn { padding: 5px 14px; border-radius: 8px; border: 1px solid #334155; background: rgba(14,165,233,0.1); color: #38bdf8; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
-    .seed-btn:hover:not(:disabled) { background: rgba(14,165,233,0.2); border-color: #38bdf8; }
+    .hint-text { font-size: 0.72rem; color: #888; flex: 1; }
+    .seed-btn { padding: 6px 16px; border-radius: 10px; border: 1.5px solid rgba(0,0,0,0.1); background: rgba(212,97,25,0.08); color: #D46119; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+    .seed-btn:hover:not(:disabled) { background: rgba(212,97,25,0.15); border-color: rgba(212,97,25,0.3); }
     .seed-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .legend-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .legend-chip { display: flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--lc); background: transparent; color: var(--lc); font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: opacity 0.15s, background 0.15s; }
-    .legend-chip:hover { background: color-mix(in srgb, var(--lc) 15%, transparent); }
-    .legend-chip.off { opacity: 0.32; text-decoration: line-through; }
+    .legend-chip { display: flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 99px; border: 1.5px solid var(--lc); background: transparent; color: var(--lc); font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: opacity 0.15s, background 0.15s; }
+    .legend-chip:hover { background: color-mix(in srgb, var(--lc) 12%, transparent); }
+    .legend-chip.off { opacity: 0.3; text-decoration: line-through; }
     .legend-chip small { font-size: 0.62rem; opacity: 0.7; }
     .legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lc); flex-shrink: 0; }
 
-    .graph-wrap { border-radius: 10px; background: #0f172a; overflow: hidden; }
+    .graph-wrap { border-radius: 14px; background: rgba(240,222,187,0.25); overflow: hidden; border: 1px solid rgba(0,0,0,0.05); }
     .live-graph { width: 100%; height: auto; display: block; }
 
-    .graph-stats { display: flex; margin-top: 12px; background: #0f172a; border-radius: 10px; overflow-x: auto; }
-    .gs-col { flex: 1; min-width: 80px; padding: 10px 8px; border-right: 1px solid #1e293b; }
+    .graph-stats { display: flex; margin-top: 12px; background: rgba(240,222,187,0.25); border-radius: 12px; overflow-x: auto; }
+    .gs-col { flex: 1; min-width: 80px; padding: 10px 8px; border-right: 1px solid rgba(0,0,0,0.06); }
     .gs-col:last-child { border-right: none; }
     .gs-head { font-size: 0.72rem; font-weight: 700; margin-bottom: 6px; display: flex; gap: 4px; align-items: baseline; }
-    .gs-head small { font-size: 0.6rem; color: #475569; margin-left: 2px; }
-    .gs-row { display: flex; justify-content: space-between; font-size: 0.7rem; color: #475569; padding: 2px 0; }
-    .gs-row strong { font-family: monospace; font-size: 0.75rem; color: #cbd5e1; }
+    .gs-head small { font-size: 0.6rem; color: #888; margin-left: 2px; }
+    .gs-row { display: flex; justify-content: space-between; font-size: 0.7rem; color: #888; padding: 2px 0; }
+    .gs-row strong { font-family: monospace; font-size: 0.75rem; color: #1F1F1F; }
 
-    .graph-skeleton { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 20px; }
-    .skel-tabs { height: 28px; background: linear-gradient(90deg,#1e293b 25%,#2d3748 50%,#1e293b 75%); background-size: 200% 100%; border-radius: 8px; margin-bottom: 14px; animation: shimmer 1.5s infinite; }
-    .skel-graph { height: 300px; background: linear-gradient(90deg,#1e293b 25%,#2d3748 50%,#1e293b 75%); background-size: 200% 100%; border-radius: 10px; animation: shimmer 1.5s infinite; }
+    .graph-skeleton { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 18px; padding: 22px; }
+    .skel-tabs { height: 28px; background: linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%); background-size: 200% 100%; border-radius: 8px; margin-bottom: 14px; animation: shimmer 1.5s infinite; }
+    .skel-graph { height: 300px; background: linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%); background-size: 200% 100%; border-radius: 14px; animation: shimmer 1.5s infinite; }
     @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
 
-    .info-panel { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 20px; }
+    .info-panel { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 18px; padding: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
     .info-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 0 0 20px; }
-    dt { font-size: 0.68rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
-    dd { font-size: 0.82rem; color: #e2e8f0; margin: 0 0 4px; word-break: break-all; }
-    .history-stats { border-top: 1px solid #334155; padding-top: 14px; }
-    .history-stats h3 { font-size: 0.72rem; font-weight: 700; color: #64748b; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #0f172a; font-size: 0.78rem; }
-    .stat-row span { color: #94a3b8; }
+    dt { font-size: 0.68rem; color: #888; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    dd { font-size: 0.82rem; color: #1F1F1F; margin: 0 0 4px; word-break: break-all; }
+    .history-stats { border-top: 1px solid rgba(0,0,0,0.06); padding-top: 14px; }
+    .history-stats h3 { font-size: 0.72rem; font-weight: 700; color: #888; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.04); font-size: 0.78rem; }
+    .stat-row span { color: #555; }
     .stat-row strong { font-family: monospace; font-size: 0.78rem; }
-    .stat-row small { font-size: 0.62rem; color: #475569; }
-    .no-data { color: #475569; }
+    .stat-row small { font-size: 0.62rem; color: #888; }
+    .no-data { color: #888; }
   `]
 })
 export class PumpDetailComponent implements OnInit, OnDestroy {

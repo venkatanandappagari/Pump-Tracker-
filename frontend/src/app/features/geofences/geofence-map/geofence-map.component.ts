@@ -68,37 +68,38 @@ import { ApiService } from '../../../core/services/api.service';
   styles: [`
     .map-page { height: calc(100vh - 112px); display: flex; flex-direction: column; }
     .map-header { margin-bottom: 16px; }
-    .map-header h1 { font-size: 1.5rem; font-weight: 800; color: #f1f5f9; margin: 0 0 4px; }
-    .map-header p { color: #64748b; font-size: 0.875rem; margin: 0 0 12px; }
+    .map-header h1 { font-size: 1.5rem; font-weight: 800; color: #1F1F1F; margin: 0 0 4px; }
+    .map-header p { color: #888; font-size: 0.875rem; margin: 0 0 12px; }
     .map-legend { display: flex; gap: 20px; flex-wrap: wrap; }
-    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #94a3b8; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #555; font-weight: 500; }
     .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot-green  { background: #34d399; }
-    .dot-red    { background: #f87171; }
-    .dot-orange { background: #fbbf24; }
-    .dot-blue   { background: #38bdf8; }
-    .leaflet-map { flex: 1; border-radius: 16px; overflow: hidden; border: 1px solid #334155; }
+    .dot-green  { background: #1A9E5E; }
+    .dot-red    { background: #B30D0D; }
+    .dot-orange { background: #D46119; }
+    .dot-blue   { background: #247E81; }
+    .leaflet-map { flex: 1; border-radius: 18px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
     .pump-panel {
       position: absolute; top: 160px; right: 44px;
-      width: 300px; background: #1e293b; border: 1px solid #334155;
-      border-radius: 16px; padding: 20px; z-index: 9999;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      width: 320px; background: #fff; border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 18px; padding: 22px; z-index: 9999;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
     }
-    .close-btn { position: absolute; top: 12px; right: 12px; border: none; background: none; color: #64748b; font-size: 1rem; cursor: pointer; }
+    .close-btn { position: absolute; top: 12px; right: 12px; border: none; background: none; color: #888; font-size: 1rem; cursor: pointer; }
+    .close-btn:hover { color: #D46119; }
     .pump-panel-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .pump-panel h3 { font-size: 0.95rem; color: #f1f5f9; margin: 0 0 16px; }
+    .pump-panel h3 { font-size: 0.95rem; color: #1F1F1F; margin: 0 0 16px; font-weight: 700; }
     .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .metric-item { background: #0f172a; border-radius: 8px; padding: 10px; }
-    .metric-item span { display: block; font-size: 0.7rem; color: #64748b; margin-bottom: 2px; }
-    .metric-item strong { font-size: 0.95rem; color: #f1f5f9; }
-    .zone-status { padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; background: rgba(16,185,129,0.1); color: #34d399; margin-bottom: 10px; }
-    .zone-status.out { background: rgba(239,68,68,0.1); color: #f87171; }
-    .zone-label { font-size: 0.75rem; color: #64748b; margin: 0; }
-    .status-chip { padding: 2px 8px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; }
-    .status-online { background: rgba(16,185,129,0.2); color: #34d399; }
-    .status-offline { background: rgba(100,116,139,0.2); color: #94a3b8; }
-    .status-fault { background: rgba(239,68,68,0.2); color: #f87171; }
-    .status-maintenance { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .metric-item { background: rgba(240,222,187,0.35); border-radius: 10px; padding: 10px 12px; }
+    .metric-item span { display: block; font-size: 0.7rem; color: #888; margin-bottom: 2px; font-weight: 600; text-transform: uppercase; }
+    .metric-item strong { font-size: 0.95rem; color: #1F1F1F; }
+    .zone-status { padding: 8px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; background: rgba(26,158,94,0.08); color: #1A9E5E; margin-bottom: 10px; }
+    .zone-status.out { background: rgba(179,13,13,0.06); color: #B30D0D; }
+    .zone-label { font-size: 0.75rem; color: #888; margin: 0; }
+    .status-chip { padding: 3px 10px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; }
+    .status-online { background: rgba(26,158,94,0.1); color: #1A9E5E; }
+    .status-offline { background: rgba(136,136,136,0.1); color: #888; }
+    .status-fault { background: rgba(179,13,13,0.08); color: #B30D0D; }
+    .status-maintenance { background: rgba(28,122,176,0.1); color: #1C7AB0; }
   `]
 })
 export class GeofenceMapComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -133,8 +134,8 @@ export class GeofenceMapComponent implements OnInit, AfterViewInit, OnDestroy {
       zoomControl: true
     });
 
-    // Dark-themed tile layer
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    // Light-themed tile layer
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
       attribution: '© OpenStreetMap contributors © CARTO',
       maxZoom: 19
     }).addTo(this.map);
@@ -166,9 +167,9 @@ export class GeofenceMapComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private addOrUpdateMarker(pump: PumpStation): void {
-    const color = pump.status === 'ONLINE' ? '#34d399'
-                : pump.status === 'FAULT'  ? '#f87171'
-                : '#94a3b8';
+    const color = pump.status === 'ONLINE' ? '#1A9E5E'
+                : pump.status === 'FAULT'  ? '#B30D0D'
+                : '#888';
 
     const icon = L.divIcon({
       html: `<div style="

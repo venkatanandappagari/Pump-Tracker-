@@ -34,11 +34,11 @@ interface PumpSim {
 // ── Default bar set ──────────────────────────────────────────────────────────
 function defaultBars(): Bar[] {
   return [
-    { key:'temperature', label:'Temperature', unit:'°C',  min:10,  max:120, value:45,   color:'#fb923c', icon:'🌡' },
-    { key:'pressure',    label:'Pressure',    unit:'bar', min:0,   max:15,  value:6.5,  color:'#38bdf8', icon:'⬆' },
-    { key:'rpm',         label:'RPM',         unit:'rpm', min:100, max:3000,value:1450, color:'#a78bfa', icon:'⚙' },
-    { key:'flowRate',    label:'Inflow',       unit:'m³/h',min:0,  max:100, value:38,   color:'#34d399', icon:'↘' },
-    { key:'vibration',  label:'Vibration',   unit:'mm/s',min:0,   max:15,  value:1.2,  color:'#f87171', icon:'〜' },
+    { key:'temperature', label:'Temperature', unit:'°C',  min:10,  max:120, value:45,   color:'#D46119', icon:'🌡' },
+    { key:'pressure',    label:'Pressure',    unit:'bar', min:0,   max:15,  value:6.5,  color:'#247E81', icon:'⬆' },
+    { key:'rpm',         label:'RPM',         unit:'rpm', min:100, max:3000,value:1450, color:'#6B4F9B', icon:'⚙' },
+    { key:'flowRate',    label:'Inflow',       unit:'m³/h',min:0,  max:100, value:38,   color:'#1A9E5E', icon:'↘' },
+    { key:'vibration',  label:'Vibration',   unit:'mm/s',min:0,   max:15,  value:1.2,  color:'#B30D0D', icon:'〜' },
   ];
 }
 
@@ -55,12 +55,12 @@ function defaultBars(): Bar[] {
     <div class="header-left">
       <div class="header-icon">
         <svg viewBox="0 0 24 24" fill="none" width="22">
-          <rect x="2" y="3" width="4" height="18" rx="2" fill="#38bdf8" opacity=".3"/>
-          <rect x="2" y="9" width="4" height="12" rx="2" fill="#38bdf8"/>
-          <rect x="10" y="3" width="4" height="18" rx="2" fill="#a78bfa" opacity=".3"/>
-          <rect x="10" y="5" width="4" height="16" rx="2" fill="#a78bfa"/>
-          <rect x="18" y="3" width="4" height="18" rx="2" fill="#34d399" opacity=".3"/>
-          <rect x="18" y="11" width="4" height="10" rx="2" fill="#34d399"/>
+          <rect x="2" y="3" width="4" height="18" rx="2" fill="#247E81" opacity=".3"/>
+          <rect x="2" y="9" width="4" height="12" rx="2" fill="#247E81"/>
+          <rect x="10" y="3" width="4" height="18" rx="2" fill="#6B4F9B" opacity=".3"/>
+          <rect x="10" y="5" width="4" height="16" rx="2" fill="#6B4F9B"/>
+          <rect x="18" y="3" width="4" height="18" rx="2" fill="#1A9E5E" opacity=".3"/>
+          <rect x="18" y="11" width="4" height="10" rx="2" fill="#1A9E5E"/>
         </svg>
       </div>
       <div>
@@ -116,9 +116,9 @@ function defaultBars(): Bar[] {
                   (click)="toggleGps(si)" title="Click to toggle GPS">
             <svg viewBox="0 0 24 24" fill="none" width="13">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
-                    [attr.stroke]="sim.gpsOk ? '#34d399' : '#f87171'" stroke-width="1.5"/>
+                    [attr.stroke]="sim.gpsOk ? '#1A9E5E' : '#B30D0D'" stroke-width="1.5"/>
               <circle cx="12" cy="9" r="2.5"
-                      [attr.stroke]="sim.gpsOk ? '#34d399' : '#f87171'" stroke-width="1.5"/>
+                      [attr.stroke]="sim.gpsOk ? '#1A9E5E' : '#B30D0D'" stroke-width="1.5"/>
             </svg>
             GPS {{ sim.gpsOk ? 'OK' : 'LOST' }}
           </button>
@@ -228,15 +228,16 @@ function defaultBars(): Bar[] {
     }
     .header-left { display: flex; align-items: center; gap: 14px; }
     .header-icon {
-      width: 48px; height: 48px; background: #1e293b; border: 1px solid #334155;
+      width: 48px; height: 48px; background: rgba(36,126,129,.08);
+      border: 1px solid rgba(36,126,129,.18);
       border-radius: 14px; display: flex; align-items: center; justify-content: center;
     }
-    h1 { font-size: 1.5rem; font-weight: 800; color: #f1f5f9; margin: 0 0 2px; }
+    h1 { font-size: 1.5rem; font-weight: 800; color: #1e293b; margin: 0 0 2px; }
     .subtitle { font-size: 0.8rem; color: #64748b; margin: 0; }
     .header-right { display: flex; gap: 8px; align-items: center; }
     .badge { padding: 4px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; }
-    .badge-blue  { background: rgba(14,165,233,.15); color: #38bdf8; border: 1px solid rgba(14,165,233,.3); }
-    .badge-green { background: rgba(16,185,129,.15); color: #34d399; border: 1px solid rgba(16,185,129,.3); }
+    .badge-blue  { background: rgba(36,126,129,.10); color: #247E81; border: 1px solid rgba(36,126,129,.25); }
+    .badge-green { background: rgba(26,158,94,.10); color: #1A9E5E; border: 1px solid rgba(26,158,94,.25); }
 
     /* ── Loading ─────────────────────────────────────── */
     .loading-box {
@@ -253,22 +254,23 @@ function defaultBars(): Bar[] {
 
     /* ── Pump card ───────────────────────────────────── */
     .pump-card {
-      background: #1e293b;
-      border: 2px solid #334155;
+      background: #FFFFFF;
+      border: 1px solid rgba(0,0,0,.08);
       border-radius: 18px;
       padding: 20px;
       transition: border-color .25s, box-shadow .25s;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
     }
-    .pump-on  { border-color: rgba(14,165,233,.5); box-shadow: 0 0 30px rgba(14,165,233,.08); }
-    .pump-off { border-color: #1e293b; filter: saturate(.4); }
+    .pump-on  { border-color: rgba(36,126,129,.35); box-shadow: 0 4px 24px rgba(36,126,129,.10); }
+    .pump-off { border-color: rgba(0,0,0,.06); filter: saturate(.5); }
 
     /* card accent line */
     .pump-card::before {
       content: '';
       position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, #38bdf8, #6366f1, #34d399);
+      background: linear-gradient(90deg, #247E81, #D46119, #1A9E5E);
       border-radius: 18px 18px 0 0;
       opacity: 0;
       transition: opacity .25s;
@@ -285,12 +287,12 @@ function defaultBars(): Bar[] {
       width: 10px; height: 10px; border-radius: 50%;
       flex-shrink: 0;
     }
-    .dot-on  { background: #34d399; box-shadow: 0 0 8px #34d39988; animation: pulse 2s infinite; }
-    .dot-off { background: #475569; }
+    .dot-on  { background: #1A9E5E; box-shadow: 0 0 8px rgba(26,158,94,.5); animation: pulse 2s infinite; }
+    .dot-off { background: #94a3b8; }
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
     .pump-names { display: flex; flex-direction: column; }
-    .pump-code { font-size: .7rem; font-weight: 700; color: #38bdf8; letter-spacing: .06em; }
-    .pump-name { font-size: 1rem; font-weight: 800; color: #f1f5f9; }
+    .pump-code { font-size: .7rem; font-weight: 700; color: #247E81; letter-spacing: .06em; }
+    .pump-name { font-size: 1rem; font-weight: 800; color: #1e293b; }
 
     /* ── Toggle button ───────────────────────────────── */
     .toggle-btn {
@@ -300,10 +302,10 @@ function defaultBars(): Bar[] {
       transition: all .2s; letter-spacing: .04em;
     }
     .toggle-on  {
-      background: linear-gradient(135deg,#059669,#34d399);
-      color: #fff; box-shadow: 0 0 16px rgba(52,211,153,.35);
+      background: linear-gradient(135deg,#1A9E5E,#22c55e);
+      color: #fff; box-shadow: 0 2px 10px rgba(26,158,94,.25);
     }
-    .toggle-off { background: #334155; color: #64748b; }
+    .toggle-off { background: #e2e8f0; color: #64748b; }
     .toggle-icon { font-size: 1.1rem; }
 
     /* ── GPS row ─────────────────────────────────────── */
@@ -316,17 +318,18 @@ function defaultBars(): Bar[] {
       padding: 4px 10px; border-radius: 99px; border: none;
       font-size: .75rem; font-weight: 700; cursor: pointer; transition: all .15s;
     }
-    .gps-ok   { background: rgba(52,211,153,.12); color: #34d399; border: 1px solid rgba(52,211,153,.3); }
-    .gps-fail { background: rgba(248,113,113,.12); color: #f87171; border: 1px solid rgba(248,113,113,.3); animation: alertFlash 1.5s infinite; }
+    .gps-ok   { background: rgba(26,158,94,.10); color: #1A9E5E; border: 1px solid rgba(26,158,94,.25); }
+    .gps-fail { background: rgba(179,13,13,.08); color: #B30D0D; border: 1px solid rgba(179,13,13,.2); animation: alertFlash 1.5s infinite; }
     @keyframes alertFlash { 0%,100%{opacity:1} 50%{opacity:.6} }
-    .gps-coords { font-size: .72rem; color: #475569; font-family: monospace; }
-    .last-sent { margin-left: auto; font-size: .68rem; color: #34d399; }
+    .gps-coords { font-size: .72rem; color: #64748b; font-family: monospace; }
+    .last-sent { margin-left: auto; font-size: .68rem; color: #1A9E5E; }
 
     /* ── Equalizer ───────────────────────────────────── */
     .eq-container {
       display: flex; gap: 12px; justify-content: space-around;
       align-items: flex-end;
-      background: #0f172a; border-radius: 14px;
+      background: #F8F4EE; border: 1px solid rgba(0,0,0,.06);
+      border-radius: 14px;
       padding: 16px 12px 8px;
       margin-bottom: 14px;
       position: relative;
@@ -342,7 +345,7 @@ function defaultBars(): Bar[] {
     /* bar track */
     .bar-track {
       width: 38px; height: 140px;
-      background: #1e293b; border-radius: 10px;
+      background: rgba(0,0,0,.05); border-radius: 10px;
       position: relative; cursor: ns-resize;
       overflow: visible;
     }
@@ -359,7 +362,7 @@ function defaultBars(): Bar[] {
       gap: 2px; padding: 2px;
     }
     .bar-seg {
-      flex: 1; background: rgba(255,255,255,.18);
+      flex: 1; background: rgba(255,255,255,.3);
       border-radius: 2px;
     }
     /* drag handle */
@@ -367,7 +370,7 @@ function defaultBars(): Bar[] {
       position: absolute; left: 50%; transform: translateX(-50%);
       width: 28px; height: 6px;
       border-radius: 3px; border: 2px solid;
-      background: #0f172a;
+      background: #FFFFFF;
       transition: bottom .08s ease-out;
       cursor: ns-resize;
     }
@@ -377,14 +380,14 @@ function defaultBars(): Bar[] {
       font-size: .8rem; font-weight: 800; font-family: monospace;
       text-align: center; min-height: 24px; line-height: 1.2;
     }
-    .bar-val small { font-size: .6rem; font-weight: 400; color: #475569; }
+    .bar-val small { font-size: .6rem; font-weight: 400; color: #64748b; }
     .bar-max-label {
       position: absolute; top: 28px; right: -2px;
-      font-size: .58rem; color: #334155;
+      font-size: .58rem; color: #94a3b8;
     }
     .bar-min-label {
       position: absolute; bottom: 22px; right: -2px;
-      font-size: .58rem; color: #334155;
+      font-size: .58rem; color: #94a3b8;
     }
     .bar-label {
       font-size: .65rem; font-weight: 700; color: #64748b;
@@ -401,13 +404,13 @@ function defaultBars(): Bar[] {
     }
     .metric-pill {
       display: flex; align-items: center; gap: 6px;
-      background: #0f172a; border-radius: 8px; padding: 7px 10px;
+      background: #F8F4EE; border-radius: 8px; padding: 7px 10px;
       border: 1px solid transparent;
     }
     .pill-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .pill-label { font-size: .68rem; color: #64748b; font-weight: 600; flex: 1; }
     .pill-val { font-size: .82rem; font-weight: 800; font-family: monospace; }
-    .pill-val em { font-size: .6rem; font-weight: 400; color: #475569; font-style: normal; }
+    .pill-val em { font-size: .6rem; font-weight: 400; color: #64748b; font-style: normal; }
 
     /* ── Card footer ─────────────────────────────────── */
     .card-footer {
@@ -417,24 +420,25 @@ function defaultBars(): Bar[] {
     .send-btn {
       display: flex; align-items: center; gap: 6px;
       padding: 9px 20px; border-radius: 10px; border: none;
-      background: linear-gradient(135deg,#0ea5e9,#6366f1);
-      color: #fff; font-size: .875rem; font-weight: 700; cursor: pointer;
-      transition: opacity .2s;
+      background: #D46119; color: #fff;
+      font-size: .875rem; font-weight: 700; cursor: pointer;
+      transition: opacity .2s, background .2s;
     }
+    .send-btn:hover { background: #c0570f; }
     .send-btn:disabled { opacity: .4; cursor: not-allowed; }
     .send-status {
       font-size: .78rem; font-weight: 600; padding: 6px 12px;
       border-radius: 8px; display: flex; align-items: center; gap: 6px;
     }
-    .send-status.ok      { background: rgba(52,211,153,.1); color: #34d399; }
-    .send-status.err     { background: rgba(248,113,113,.1); color: #f87171; }
-    .send-status.sending { background: rgba(14,165,233,.1); color: #38bdf8; }
+    .send-status.ok      { background: rgba(26,158,94,.08); color: #1A9E5E; }
+    .send-status.err     { background: rgba(179,13,13,.06); color: #B30D0D; }
+    .send-status.sending { background: rgba(36,126,129,.08); color: #247E81; }
 
     /* ── Spinners ────────────────────────────────────── */
     .spinner {
       width: 28px; height: 28px; border-radius: 50%;
-      border: 3px solid rgba(14,165,233,.2);
-      border-top-color: #38bdf8;
+      border: 3px solid rgba(36,126,129,.15);
+      border-top-color: #247E81;
       animation: spin .7s linear infinite;
     }
     .spinner-xs { width: 12px; height: 12px; border-width: 2px; display: inline-block; }

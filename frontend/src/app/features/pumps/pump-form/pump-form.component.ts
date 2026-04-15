@@ -142,31 +142,31 @@ import { PumpStatus, Zone } from '../../../core/models';
   styles: [`
     .pump-form-page { max-width: 960px; }
     .form-header { margin-bottom: 24px; }
-    .back-link { color: #64748b; text-decoration: none; font-size: 0.875rem; display: inline-block; margin-bottom: 10px; }
-    .back-link:hover { color: #0ea5e9; }
-    h1 { font-size: 1.4rem; font-weight: 800; color: #f1f5f9; margin: 0; }
-    .form-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; }
-    .form-section { border-bottom: 1px solid #334155; padding-bottom: 24px; margin-bottom: 24px; }
+    .back-link { color: #888; text-decoration: none; font-size: 0.875rem; display: inline-block; margin-bottom: 10px; font-weight: 600; }
+    .back-link:hover { color: #D46119; }
+    h1 { font-size: 1.4rem; font-weight: 800; color: #1F1F1F; margin: 0; }
+    .form-card { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 18px; padding: 36px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .form-section { border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 24px; margin-bottom: 24px; }
     .form-section:last-of-type { border-bottom: none; }
-    h2 { font-size: 0.875rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 16px; }
+    h2 { font-size: 0.78rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 16px; }
     .field-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
-    label { font-size: 0.8rem; color: #94a3b8; font-weight: 600; }
+    label { font-size: 0.78rem; color: #555; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     input, textarea, select {
-      background: #0f172a; border: 1px solid #334155; border-radius: 8px;
-      color: #f1f5f9; padding: 10px 14px; font-size: 0.9rem; outline: none;
-      transition: border-color 0.2s; width: 100%; box-sizing: border-box;
+      background: #fff; border: 1.5px solid rgba(0,0,0,0.14); border-radius: 14px;
+      color: #1F1F1F; padding: 12px 16px; font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s; width: 100%; box-sizing: border-box;
     }
-    select option { background: #1e293b; color: #f1f5f9; }
-    input:focus, textarea:focus, select:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+    input:focus, textarea:focus, select:focus { border-color: #D46119; box-shadow: 0 0 0 3px rgba(212,97,25,0.12); }
     textarea { resize: vertical; font-family: inherit; }
-    .error { color: #f87171; font-size: 0.75rem; }
-    .coord-hint { font-size: 0.78rem; color: #475569; margin: 8px 0 0; }
-    .form-error { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 12px 16px; font-size: 0.875rem; margin-bottom: 16px; }
+    .error { color: #B30D0D; font-size: 0.75rem; font-weight: 600; }
+    .coord-hint { font-size: 0.78rem; color: #888; margin: 8px 0 0; }
+    .form-error { background: rgba(179,13,13,0.06); color: #B30D0D; border: 1px solid rgba(179,13,13,0.2); border-radius: 12px; padding: 12px 16px; font-size: 0.875rem; margin-bottom: 16px; font-weight: 600; }
     .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
-    .btn-cancel { display: inline-flex; align-items: center; padding: 10px 24px; border-radius: 10px; background: #334155; color: #94a3b8; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    .btn-cancel:hover { background: #475569; color: #f1f5f9; }
-    .btn-submit { padding: 10px 28px; border-radius: 10px; background: linear-gradient(135deg,#0ea5e9,#38bdf8); color: #fff; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn-cancel { display: inline-flex; align-items: center; padding: 10px 24px; border-radius: 14px; background: #fff; border: 1.5px solid rgba(0,0,0,0.12); color: #555; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: all 0.2s; }
+    .btn-cancel:hover { background: rgba(212,97,25,0.06); border-color: rgba(212,97,25,0.3); color: #D46119; }
+    .btn-submit { padding: 12px 28px; border-radius: 14px; background: #D46119; color: #fff; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: all 0.2s; }
+    .btn-submit:hover:not(:disabled) { background: #B84F0F; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,97,25,0.3); }
     .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
   `]
 })

@@ -103,88 +103,98 @@ import { ChatbotComponent } from '../../shared/components/chatbot/chatbot.compon
     .app-shell {
       display: flex;
       height: 100vh;
-      background: #0f172a;
-      color: #e2e8f0;
-      font-family: 'Inter', system-ui, sans-serif;
+      background: #F0DEBB;
+      color: #1F1F1F;
+      font-family: 'Inter', 'Manrope', system-ui, sans-serif;
     }
     .sidebar {
-      width: 240px;
-      min-width: 240px;
-      background: #1e293b;
-      border-right: 1px solid #334155;
+      width: 260px;
+      min-width: 260px;
+      background: #247E81;
       display: flex;
       flex-direction: column;
-      transition: width 0.2s ease, min-width 0.2s ease;
+      transition: width 0.25s ease, min-width 0.25s ease;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.08);
     }
-    .sidebar.collapsed { width: 64px; min-width: 64px; }
+    .sidebar.collapsed { width: 68px; min-width: 68px; }
     .sidebar-logo {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 20px 16px;
-      border-bottom: 1px solid #334155;
+      gap: 12px;
+      padding: 22px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
     }
-    .logo-icon { width: 32px; height: 32px; flex-shrink: 0; object-fit: contain; border-radius: 6px; }
-    .logo-text { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; white-space: nowrap; }
-    .sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 4px; }
+    .logo-icon { width: 36px; height: 36px; flex-shrink: 0; object-fit: contain; border-radius: 10px; background: rgba(255,255,255,0.15); padding: 4px; }
+    .logo-text { font-size: 1.15rem; font-weight: 800; color: #fff; white-space: nowrap; letter-spacing: -0.02em; }
+    .sidebar-nav { flex: 1; padding: 16px 10px; display: flex; flex-direction: column; gap: 4px; }
     .nav-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: #94a3b8;
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: rgba(255,255,255,0.75);
       text-decoration: none;
       cursor: pointer;
       border: none;
       background: none;
       width: 100%;
       font-size: 0.875rem;
-      font-weight: 500;
-      transition: background 0.15s, color 0.15s;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
     }
     .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
-    .nav-item:hover { background: #334155; color: #e2e8f0; }
-    .nav-item.active { background: #0ea5e9; color: #fff; }
-    .badge { padding: 2px 7px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; margin-left: auto; }
-    .badge-danger { background: #ef4444; color: white; }
-    .sidebar-footer { padding: 12px 8px; border-top: 1px solid #334155; }
+    .nav-item:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-item.active { background: #D46119; color: #fff; box-shadow: 0 4px 14px rgba(212,97,25,0.35); }
+    .badge { padding: 2px 8px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; margin-left: auto; }
+    .badge-danger { background: #B30D0D; color: white; }
+    .sidebar-footer { padding: 12px 10px; border-top: 1px solid rgba(255,255,255,0.12); }
     .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
+      padding: 0 24px;
       height: 64px;
-      background: #1e293b;
-      border-bottom: 1px solid #334155;
+      background: #fff;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .icon-btn {
       display: flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; border-radius: 8px; border: none;
-      background: #334155; color: #94a3b8; cursor: pointer;
+      width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid rgba(0,0,0,0.1);
+      background: #fff; color: #555; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
     }
+    .icon-btn:hover { background: rgba(212,97,25,0.08); border-color: rgba(212,97,25,0.3); color: #D46119; }
     .icon-btn svg { width: 18px; height: 18px; }
     .topbar-right { display: flex; align-items: center; gap: 16px; }
     .ws-badge {
       display: flex; align-items: center; gap: 6px;
-      padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600;
-      background: #1e3a5f; color: #7dd3fc;
+      padding: 5px 14px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(28,122,176,0.1); color: #1C7AB0;
+      text-transform: uppercase; letter-spacing: 0.03em;
     }
-    .ws-badge.ws-connected { background: #14532d; color: #4ade80; }
-    .ws-badge.ws-error, .ws-badge.ws-disconnected { background: #450a0a; color: #f87171; }
+    .ws-badge.ws-connected { background: rgba(26,158,94,0.1); color: #1A9E5E; }
+    .ws-badge.ws-error, .ws-badge.ws-disconnected { background: rgba(179,13,13,0.08); color: #B30D0D; }
     .ws-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .user-chip { display: flex; align-items: center; gap: 8px; }
+    .user-chip { display: flex; align-items: center; gap: 10px; }
     .user-avatar {
-      width: 32px; height: 32px; border-radius: 50%; background: #0ea5e9;
+      width: 34px; height: 34px; border-radius: 50%; background: #247E81;
       color: white; display: flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 0.85rem;
     }
-    .user-name { font-size: 0.875rem; font-weight: 600; color: #f1f5f9; }
-    .user-role { font-size: 0.7rem; padding: 2px 8px; background: #334155; border-radius: 99px; color: #94a3b8; }
-    .page-content { flex: 1; overflow-y: auto; padding: 24px; }
+    .user-name { font-size: 0.875rem; font-weight: 600; color: #1F1F1F; }
+    .user-role { font-size: 0.68rem; padding: 3px 10px; background: rgba(36,126,129,0.08); border-radius: 99px; color: #247E81; font-weight: 700; }
+    .page-content { flex: 1; overflow-y: auto; padding: 28px; }
+
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; z-index: 100; height: 100vh; }
+      .sidebar.collapsed { width: 0; min-width: 0; overflow: hidden; }
+      .page-content { padding: 16px; }
+    }
   `]
 })
 export class MainLayoutComponent implements OnInit, OnDestroy {
