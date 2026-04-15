@@ -5,20 +5,18 @@ import { AuthStore } from '../../core/services/auth.store';
 import { TelemetryWebSocketService } from '../../core/services/telemetry-websocket.service';
 import { AlertStore } from '../../features/alerts/store/alert.store';
 import { PumpStore } from '../../features/pumps/store/pump.store';
+import { ChatbotComponent } from '../../shared/components/chatbot/chatbot.component';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule, ChatbotComponent],
   template: `
     <div class="app-shell">
       <!-- ── Sidebar ─────────────────────────────────────────── -->
       <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
         <div class="sidebar-logo">
-          <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
+          <img src="assets/logo.png" class="logo-icon" alt="PumpTracker Logo" />
           @if (!sidebarCollapsed) {
             <span class="logo-text">PumpTracker</span>
           }
@@ -49,6 +47,14 @@ import { PumpStore } from '../../features/pumps/store/pump.store';
           <a routerLink="/telemetry" routerLinkActive="active" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
             @if (!sidebarCollapsed) { <span>Telemetry Feed</span> }
+          </a>
+          <a routerLink="/simulator" routerLinkActive="active" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="3" width="4" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="10" y="7" width="4" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="18" y="11" width="4" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            @if (!sidebarCollapsed) { <span>Pump Simulator</span> }
           </a>
         </nav>
 
@@ -88,6 +94,9 @@ import { PumpStore } from '../../features/pumps/store/pump.store';
           <router-outlet />
         </div>
       </main>
+
+      <!-- ── Floating Chatbot ──────────────────────────────────── -->
+      <app-chatbot />
     </div>
   `,
   styles: [`
@@ -115,7 +124,7 @@ import { PumpStore } from '../../features/pumps/store/pump.store';
       padding: 20px 16px;
       border-bottom: 1px solid #334155;
     }
-    .logo-icon { width: 28px; height: 28px; color: #38bdf8; flex-shrink: 0; }
+    .logo-icon { width: 32px; height: 32px; flex-shrink: 0; object-fit: contain; border-radius: 6px; }
     .logo-text { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; white-space: nowrap; }
     .sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 4px; }
     .nav-item {

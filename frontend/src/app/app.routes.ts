@@ -75,6 +75,13 @@ export const APP_ROUTES: Routes = [
           import('./features/telemetry/telemetry-simulator.component')
             .then(m => m.TelemetrySimulatorComponent),
         title: 'Telemetry Feed — Pump Tracker'
+      },
+      {
+        path: 'simulator',
+        loadComponent: () =>
+          import('./features/telemetry/pump-simulator.component')
+            .then(m => m.PumpSimulatorComponent),
+        title: 'Pump Simulator — Pump Tracker'
       }
     ]
   },

@@ -17,10 +17,7 @@ import { AuthStore } from '../../../core/services/auth.store';
       <div class="login-card">
         <div class="login-header">
           <div class="login-logo">
-            <svg viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="10" stroke="#38bdf8" stroke-width="1.5"/>
-              <path d="M12 6v6l4 2" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
+            <img src="assets/logo.png" alt="PumpTracker Logo" />
           </div>
           <h1>Pump Tracker</h1>
           <p>Enterprise Geo-Fenced IoT Platform</p>
@@ -110,11 +107,13 @@ import { AuthStore } from '../../../core/services/auth.store';
       box-shadow: 0 25px 50px rgba(0,0,0,0.4);
     }
     .login-header { text-align: center; margin-bottom: 32px; }
-    .login-logo svg {
-      width: 56px; height: 56px;
+    .login-logo img {
+      width: 72px; height: 72px;
       margin: 0 auto 16px;
       display: block;
-      filter: drop-shadow(0 0 12px rgba(56,189,248,0.5));
+      object-fit: contain;
+      border-radius: 12px;
+      filter: drop-shadow(0 0 12px rgba(56,189,248,0.4));
     }
     .login-header h1 { font-size: 1.5rem; font-weight: 800; color: #f1f5f9; margin: 0 0 4px; }
     .login-header p { font-size: 0.85rem; color: #64748b; margin: 0; }
