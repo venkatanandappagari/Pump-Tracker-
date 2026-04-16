@@ -1,0 +1,198 @@
+// ═══════════════════════════════════════════════════════════════════
+// PumpTracker — Global Component Styles
+// ═══════════════════════════════════════════════════════════════════
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── Cards ─────────────────────────────────────────────────────────
+.pt-card {
+  @include card;
+  padding: $spacing-lg;
+}
+.pt-card--hoverable:hover { @include card-hover; }
+.pt-card--compact { padding: $spacing-md; }
+
+// ── Buttons ───────────────────────────────────────────────────────
+.pt-btn {
+  @include btn-base;
+}
+.pt-btn--primary   { @include btn-primary; }
+.pt-btn--secondary { @include btn-secondary; }
+.pt-btn--danger    { @include btn-danger; }
+.pt-btn--sm {
+  padding: 6px 14px;
+  font-size: $font-caption;
+  border-radius: $radius-sm;
+}
+.pt-btn--icon {
+  width: 40px; height: 40px;
+  padding: 0;
+  border-radius: $radius-md;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+// ── Inputs ────────────────────────────────────────────────────────
+.pt-input  { @include input-base; }
+.pt-select {
+  @include input-base;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2369615B' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+.pt-label {
+  display: block;
+  font-size: $font-caption;
+  font-weight: 600;
+  color: $text-secondary;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+// ── Tables ────────────────────────────────────────────────────────
+.pt-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  th {
+    background: rgba(0,0,0,0.02);
+    text-align: left;
+    padding: 12px 16px;
+    font-size: $font-caption;
+    font-weight: 700;
+    color: $text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid $card-border;
+  }
+  td {
+    padding: 12px 16px;
+    font-size: $font-body;
+    color: $text-primary;
+    border-bottom: 1px solid $card-border;
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(0,0,0,0.015); }
+}
+
+// ── Badges / Chips ────────────────────────────────────────────────
+.pt-badge {
+  @include status-badge;
+}
+.pt-badge--success {
+  background: $success-light;
+  color: $success;
+}
+.pt-badge--danger {
+  background: $danger-light;
+  color: $danger;
+}
+.pt-badge--warning {
+  background: $warning-light;
+  color: $warning;
+}
+.pt-badge--info {
+  background: $info-light;
+  color: $info;
+}
+.pt-badge--accent {
+  background: $accent-light;
+  color: $accent;
+}
+
+// ── Chip ──────────────────────────────────────────────────────────
+.pt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: $radius-pill;
+  font-size: $font-caption;
+  font-weight: 600;
+  background: $card-bg;
+  border: 1.5px solid $card-border;
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all $transition-fast;
+  &.active, &:hover {
+    background: $accent-light;
+    border-color: rgba(212,97,25,0.3);
+    color: $accent;
+  }
+}
+
+// ── Toggle Switch ─────────────────────────────────────────────────
+.pt-toggle {
+  position: relative;
+  width: 48px; height: 26px;
+  background: rgba(0,0,0,0.12);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background $transition-fast;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 20px; height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    transition: transform $transition-fast;
+  }
+  &.active {
+    background: $success;
+    &::after { transform: translateX(22px); }
+  }
+}
+
+// ── Toast / Alert box ─────────────────────────────────────────────
+.pt-alert-box {
+  @include card($radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: $font-body;
+  &--danger  { border-left: 4px solid $danger;  }
+  &--warning { border-left: 4px solid $warning; }
+  &--success { border-left: 4px solid $success; }
+  &--info    { border-left: 4px solid $info;    }
+}
+
+// ── Search bar ────────────────────────────────────────────────────
+.pt-search {
+  position: relative;
+  .pt-search__icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $text-muted;
+    font-size: 16px;
+  }
+  .pt-search__input {
+    @include input-base;
+    padding-left: 42px;
+    background: $card-bg;
+  }
+}
+
+// ── Empty state ───────────────────────────────────────────────────
+.pt-empty {
+  text-align: center;
+  padding: $spacing-3xl $spacing-lg;
+  .pt-empty__icon { font-size: 56px; margin-bottom: $spacing-md; }
+  .pt-empty__title {
+    font-size: $font-section;
+    font-weight: 700;
+    color: $text-secondary;
+    margin-bottom: $spacing-xs;
+  }
+  .pt-empty__desc {
+    font-size: $font-body;
+    color: $text-muted;
+  }
+}

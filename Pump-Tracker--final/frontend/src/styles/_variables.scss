@@ -1,0 +1,76 @@
+// ═══════════════════════════════════════════════════════════════════
+// PumpTracker — Master Design Tokens
+// ═══════════════════════════════════════════════════════════════════
+
+// ── Colors ────────────────────────────────────────────────────────
+$bg-canvas:         #F0DEBB;   // Dutch White — page background
+$sidebar-bg:        #247E81;   // Celadon Green
+$sidebar-active:    #D46119;   // Lusty Orange — active nav
+$accent:            #D46119;   // Primary accent
+$accent-hover:      #B84F0F;   // Darker orange hover
+$accent-light:      #FDF0E6;   // Very soft orange tint
+$danger:            #B30D0D;   // Thick Red
+$danger-light:      rgba(179, 13, 13, 0.08);
+$success:           #1A8754;
+$success-light:     rgba(26, 135, 84, 0.08);
+$warning:           #D4840A;
+$warning-light:     rgba(212, 132, 10, 0.08);
+$info:              #247E81;
+$info-light:        rgba(36, 126, 129, 0.08);
+
+// Text
+$text-primary:      #1F1F1F;
+$text-secondary:    #555555;
+$text-muted:        #888888;
+$text-inverse:      #FFFFFF;
+
+// Cards / Surfaces
+$card-bg:           #FFFFFF;
+$card-border:       rgba(0, 0, 0, 0.08);
+$card-shadow:       0 4px 20px rgba(0, 0, 0, 0.06);
+$card-shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.10);
+
+// Inputs
+$input-bg:          #FFFFFF;
+$input-border:      rgba(0, 0, 0, 0.14);
+$input-focus:       $accent;
+$input-focus-ring:  rgba(212, 97, 25, 0.12);
+
+// ── Border Radius ─────────────────────────────────────────────────
+$radius-sm:         8px;
+$radius-md:         14px;
+$radius-lg:         18px;
+$radius-xl:         24px;
+$radius-pill:       999px;
+
+// ── Spacing ───────────────────────────────────────────────────────
+$spacing-xs:        8px;
+$spacing-sm:        12px;
+$spacing-md:        16px;
+$spacing-lg:        20px;
+$spacing-xl:        24px;
+$spacing-2xl:       32px;
+$spacing-3xl:       48px;
+
+// ── Typography ────────────────────────────────────────────────────
+$font-family:       'Inter', 'Poppins', 'Manrope', system-ui, -apple-system, sans-serif;
+$font-mono:         'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+$font-title:        34px;
+$font-section:      22px;
+$font-body:         15px;
+$font-table:        14px;
+$font-caption:      12px;
+$font-badge:        11px;
+
+// ── Sidebar ───────────────────────────────────────────────────────
+$sidebar-width:     260px;
+$sidebar-collapsed: 72px;
+
+// ── Topbar ────────────────────────────────────────────────────────
+$topbar-height:     64px;
+
+// ── Transitions ───────────────────────────────────────────────────
+$transition-fast:   150ms ease;
+$transition-base:   250ms ease;
+$transition-slow:   400ms ease;
